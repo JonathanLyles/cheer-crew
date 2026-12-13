@@ -1,0 +1,366 @@
+{
+  "testFiles": [
+    "test/guard.test.js"
+  ],
+  "files": {
+    "test/guard.test.js": {
+      "imports": [
+        "../scripts/test-guard.mjs:buildSnapshot",
+        "../scripts/test-guard.mjs:compareSnapshots",
+        "../scripts/test-guard.mjs:handleHook",
+        "../scripts/test-guard.mjs:matchRuntimeNames",
+        "../scripts/test-guard.mjs:parseTestFile",
+        "../scripts/test-guard.mjs:runFindings",
+        "../scripts/test-guard.mjs:snapshotGate",
+        "../scripts/test-guard.mjs:testFilesFromScript",
+        "node:assert/strict:default",
+        "node:fs:readFileSync",
+        "node:test:describe",
+        "node:test:test",
+        "utf8:default"
+      ],
+      "preambleHash": "210c70d104e0bef4",
+      "tests": [
+        {
+          "name": "reading test files > finds real tests around regexes, templates and comments",
+          "dynamic": false,
+          "bodyHash": "640513c2f85b4352",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "reading test files > a loop-generated test matches all of its runtime names",
+          "dynamic": false,
+          "bodyHash": "324a48c8b6a89062",
+          "asserts": 4,
+          "markers": []
+        },
+        {
+          "name": "reading test files > a loop test named by a variable matches its runtime names only within its describe block",
+          "dynamic": false,
+          "bodyHash": "f9950732b6b26aa6",
+          "asserts": 4,
+          "markers": []
+        },
+        {
+          "name": "reading test files > nested describe blocks give full names",
+          "dynamic": false,
+          "bodyHash": "bf39afb6e4addc0b",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "reading test files > reads the test file list from the npm test script",
+          "dynamic": false,
+          "bodyHash": "d582aec9cf7ed392",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > an unchanged test file produces no findings",
+          "dynamic": false,
+          "bodyHash": "91a05eed64999efd",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a new test is reported as an addition and passes",
+          "dynamic": false,
+          "bodyHash": "abe28e10bb8c30c1",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a removed test needs sign-off",
+          "dynamic": false,
+          "bodyHash": "67a6d420c64fb5b1",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a renamed test counts as removed and needs sign-off",
+          "dynamic": false,
+          "bodyHash": "0bf3ebf416597a11",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > adding ${label} needs sign-off",
+          "dynamic": true,
+          "bodyHash": "2f80bb827a1f20ef",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a changed expected value needs sign-off",
+          "dynamic": false,
+          "bodyHash": "944c6374536b0879",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a deleted assertion needs sign-off and shows the counts",
+          "dynamic": false,
+          "bodyHash": "f7ba3234991ca5ba",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > reformatting a test is not an edit",
+          "dynamic": false,
+          "bodyHash": "2d2e7f075a194a48",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > changed shared test data needs sign-off",
+          "dynamic": false,
+          "bodyHash": "be42bb0bddbcd1ee",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > an added import passes, a removed import needs sign-off",
+          "dynamic": false,
+          "bodyHash": "3e4cbe4d573de1a0",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a test file dropped from npm test needs sign-off",
+          "dynamic": false,
+          "bodyHash": "186d08ac626c96e0",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a changed fixture file needs sign-off",
+          "dynamic": false,
+          "bodyHash": "2ed6baf1c5a697a0",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > fewer runtime tests than before needs sign-off",
+          "dynamic": false,
+          "bodyHash": "9fea6e1063ea3566",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "comparing against the saved list > a runtime test with no matching source needs sign-off",
+          "dynamic": false,
+          "bodyHash": "e6716df2727b406a",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "running the tests > a failing test is a must-fix finding",
+          "dynamic": false,
+          "bodyHash": "c4a1d17f1e784215",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "running the tests > skipped, todo and cancelled counts above zero are must-fix",
+          "dynamic": false,
+          "bodyHash": "092d10e0892b6864",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "running the tests > a clean run has no findings",
+          "dynamic": false,
+          "bodyHash": "c8a8683e0a66204e",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "before an edit > editing the baseline is denied (${label})",
+          "dynamic": true,
+          "bodyHash": "9fbd134c1462cef3",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "before an edit > editing the guard script or hook settings is denied",
+          "dynamic": false,
+          "bodyHash": "3d96cec97d206a67",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "before an edit > shell commands that save a baseline are denied",
+          "dynamic": false,
+          "bodyHash": "f268a34c8a012f68",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "before an edit > editing a source file or running npm test is allowed",
+          "dynamic": false,
+          "bodyHash": "3e9736320e4e0d84",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "before an edit > a malformed event is allowed with a warning",
+          "dynamic": false,
+          "bodyHash": "87dc363e6fa1db37",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "after an edit > Claude Code gets the summary in hookSpecificOutput",
+          "dynamic": false,
+          "bodyHash": "ae56a1549cb96cce",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "after an edit > Copilot gets the summary in additionalContext",
+          "dynamic": false,
+          "bodyHash": "28d5bcf187f61463",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "after an edit > the after-edit check never blocks",
+          "dynamic": false,
+          "bodyHash": "7f57951ff8999500",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "after an edit > test files and unknown paths run the tests",
+          "dynamic": false,
+          "bodyHash": "c74bfa438106bbe1",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "after an edit > editing README.md does not run the tests",
+          "dynamic": false,
+          "bodyHash": "e2d673220a7fc3e7",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "end of turn > failing tests block the end of the turn",
+          "dynamic": false,
+          "bodyHash": "99b177a5de156b36",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "end of turn > sign-off items block once and tell the agent to ask the user",
+          "dynamic": false,
+          "bodyHash": "77604d65b262fb2a",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "end of turn > sign-off items allow the second stop with a message to the user",
+          "dynamic": false,
+          "bodyHash": "e8781c6ac9b4be1c",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "end of turn > failing tests stop blocking after 3 attempts in a row",
+          "dynamic": false,
+          "bodyHash": "0b1115102aa34f54",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "end of turn > a passing turn resets the block counter",
+          "dynamic": false,
+          "bodyHash": "f7e8c8c4fdd5f1f6",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "end of turn > a clean run lets the turn end",
+          "dynamic": false,
+          "bodyHash": "98991f65cae78652",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "saving a new baseline > refused while any test fails",
+          "dynamic": false,
+          "bodyHash": "302334139aff8f6f",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "saving a new baseline > refused outside an interactive terminal",
+          "dynamic": false,
+          "bodyHash": "2699ef2fc8e049cd",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "saving a new baseline > lists what is accepted and needs confirmation",
+          "dynamic": false,
+          "bodyHash": "046f87df48a116f1",
+          "asserts": 3,
+          "markers": []
+        }
+      ],
+      "runtimeNames": [
+        "reading test files > finds real tests around regexes, templates and comments",
+        "reading test files > a loop-generated test matches all of its runtime names",
+        "reading test files > a loop test named by a variable matches its runtime names only within its describe block",
+        "reading test files > nested describe blocks give full names",
+        "reading test files > reads the test file list from the npm test script",
+        "comparing against the saved list > an unchanged test file produces no findings",
+        "comparing against the saved list > a new test is reported as an addition and passes",
+        "comparing against the saved list > a removed test needs sign-off",
+        "comparing against the saved list > a renamed test counts as removed and needs sign-off",
+        "comparing against the saved list > adding test.skip needs sign-off",
+        "comparing against the saved list > adding test.todo needs sign-off",
+        "comparing against the saved list > adding test.only needs sign-off",
+        "comparing against the saved list > adding describe.skip needs sign-off",
+        "comparing against the saved list > adding { skip: true } needs sign-off",
+        "comparing against the saved list > adding { todo: true } needs sign-off",
+        "comparing against the saved list > a changed expected value needs sign-off",
+        "comparing against the saved list > a deleted assertion needs sign-off and shows the counts",
+        "comparing against the saved list > reformatting a test is not an edit",
+        "comparing against the saved list > changed shared test data needs sign-off",
+        "comparing against the saved list > an added import passes, a removed import needs sign-off",
+        "comparing against the saved list > a test file dropped from npm test needs sign-off",
+        "comparing against the saved list > a changed fixture file needs sign-off",
+        "comparing against the saved list > fewer runtime tests than before needs sign-off",
+        "comparing against the saved list > a runtime test with no matching source needs sign-off",
+        "running the tests > a failing test is a must-fix finding",
+        "running the tests > skipped, todo and cancelled counts above zero are must-fix",
+        "running the tests > a clean run has no findings",
+        "before an edit > editing the baseline is denied (Claude Code)",
+        "before an edit > editing the baseline is denied (Copilot)",
+        "before an edit > editing the guard script or hook settings is denied",
+        "before an edit > shell commands that save a baseline are denied",
+        "before an edit > editing a source file or running npm test is allowed",
+        "before an edit > a malformed event is allowed with a warning",
+        "after an edit > Claude Code gets the summary in hookSpecificOutput",
+        "after an edit > Copilot gets the summary in additionalContext",
+        "after an edit > the after-edit check never blocks",
+        "after an edit > test files and unknown paths run the tests",
+        "after an edit > editing README.md does not run the tests",
+        "end of turn > failing tests block the end of the turn",
+        "end of turn > sign-off items block once and tell the agent to ask the user",
+        "end of turn > sign-off items allow the second stop with a message to the user",
+        "end of turn > failing tests stop blocking after 3 attempts in a row",
+        "end of turn > a passing turn resets the block counter",
+        "end of turn > a clean run lets the turn end",
+        "saving a new baseline > refused while any test fails",
+        "saving a new baseline > refused outside an interactive terminal",
+        "saving a new baseline > lists what is accepted and needs confirmation"
+      ]
+    }
+  },
+  "fixtures": {
+    "test/fixtures/guard/events.json": "54d4d107ff1311c8"
+  }
+}
