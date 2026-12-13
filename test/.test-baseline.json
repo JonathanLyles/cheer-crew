@@ -1,8 +1,275 @@
 {
   "testFiles": [
-    "test/guard.test.js"
+    "test/guard.test.js",
+    "test/trailhead.test.js",
+    "test/diff.test.js",
+    "test/check.test.js",
+    "test/worker.test.js"
   ],
   "files": {
+    "test/check.test.js": {
+      "imports": [
+        "../src/batch.js:pickBatch",
+        "../src/check.js:emptyState",
+        "../src/check.js:mapLimit",
+        "../src/check.js:runChecks",
+        "node:assert/strict:default",
+        "node:test:describe",
+        "node:test:test"
+      ],
+      "preambleHash": "10039dbc47b9f9ec",
+      "tests": [
+        {
+          "name": "pickBatch > takes the next people and moves the cursor",
+          "dynamic": false,
+          "bodyHash": "302b083854b68a0b",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "pickBatch > wraps around the end of the list",
+          "dynamic": false,
+          "bodyHash": "f2e65f7b67a9572a",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "pickBatch > a team smaller than the batch is checked once, not twice",
+          "dynamic": false,
+          "bodyHash": "6ded6e0096ff7b8a",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "pickBatch > a cursor past the end (the list got shorter) or missing starts over",
+          "dynamic": false,
+          "bodyHash": "5e7033524337f4be",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "pickBatch > an empty team gives an empty batch",
+          "dynamic": false,
+          "bodyHash": "33bc1452abb9baaa",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "runChecks > the first run is silent and records a snapshot for each person checked",
+          "dynamic": false,
+          "bodyHash": "d06fdf77dd1fb868",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "runChecks > a new certification on a later run goes into pending",
+          "dynamic": false,
+          "bodyHash": "fea498ae5244ccfd",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "runChecks > a failed lookup keeps the old snapshot and adds no news",
+          "dynamic": false,
+          "bodyHash": "9eef6fc0fe452005",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "runChecks > a failed first lookup stays unchecked, so the next good one is still silent",
+          "dynamic": false,
+          "bodyHash": "fd2b19a8e1ab3fb7",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "runChecks > a lookup that throws counts as a failure and the others still run",
+          "dynamic": false,
+          "bodyHash": "660a41223b4305be",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "runChecks > pending news carries over to later runs and is not added twice",
+          "dynamic": false,
+          "bodyHash": "b884f86bb8e682e4",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "runChecks > only the batch is checked, and the cursor moves on",
+          "dynamic": false,
+          "bodyHash": "31c5ca5e85194ddb",
+          "asserts": 4,
+          "markers": []
+        },
+        {
+          "name": "runChecks > someone removed from the list loses their snapshot and pending news",
+          "dynamic": false,
+          "bodyHash": "4740d33fbb044732",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "runChecks > someone added later gets a silent first check",
+          "dynamic": false,
+          "bodyHash": "88b7227371373d55",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "runChecks > does not change the state it was given",
+          "dynamic": false,
+          "bodyHash": "b2e695461821b1a1",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "runChecks > a missing state counts as empty",
+          "dynamic": false,
+          "bodyHash": "155ead68e9491303",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "mapLimit > keeps the order and never runs more than the limit at once",
+          "dynamic": false,
+          "bodyHash": "a828cf7f35895ce4",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "mapLimit > an empty list gives an empty result",
+          "dynamic": false,
+          "bodyHash": "15cfebddb6aec196",
+          "asserts": 1,
+          "markers": []
+        }
+      ],
+      "runtimeNames": [
+        "pickBatch > takes the next people and moves the cursor",
+        "pickBatch > wraps around the end of the list",
+        "pickBatch > a team smaller than the batch is checked once, not twice",
+        "pickBatch > a cursor past the end (the list got shorter) or missing starts over",
+        "pickBatch > an empty team gives an empty batch",
+        "runChecks > the first run is silent and records a snapshot for each person checked",
+        "runChecks > a new certification on a later run goes into pending",
+        "runChecks > a failed lookup keeps the old snapshot and adds no news",
+        "runChecks > a failed first lookup stays unchecked, so the next good one is still silent",
+        "runChecks > a lookup that throws counts as a failure and the others still run",
+        "runChecks > pending news carries over to later runs and is not added twice",
+        "runChecks > only the batch is checked, and the cursor moves on",
+        "runChecks > someone removed from the list loses their snapshot and pending news",
+        "runChecks > someone added later gets a silent first check",
+        "runChecks > does not change the state it was given",
+        "runChecks > a missing state counts as empty",
+        "mapLimit > keeps the order and never runs more than the limit at once",
+        "mapLimit > an empty list gives an empty result"
+      ]
+    },
+    "test/diff.test.js": {
+      "imports": [
+        "../src/diff.js:agentblazerKey",
+        "../src/diff.js:certKey",
+        "../src/diff.js:diffProfile",
+        "node:assert/strict:default",
+        "node:test:describe",
+        "node:test:test"
+      ],
+      "preambleHash": "91a5ba5189cc20d7",
+      "tests": [
+        {
+          "name": "diffProfile > first check is silent and records everything",
+          "dynamic": false,
+          "bodyHash": "a27f91a06eedb144",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > a new certification is news, with the person and the date earned",
+          "dynamic": false,
+          "bodyHash": "20280c834a718d24",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > a late certification (earned before the last check) is still news",
+          "dynamic": false,
+          "bodyHash": "8818888f3ecaaade",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > nothing new means no news",
+          "dynamic": false,
+          "bodyHash": "2a9a16ee87247bbd",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > a status-only change (expired, maintenance due) is not news",
+          "dynamic": false,
+          "bodyHash": "35a3c3767b59a58d",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > a certification retaken with a new date is news",
+          "dynamic": false,
+          "bodyHash": "1e29ba81ee92eb3b",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > a new Agentblazer level is news, with its edition and level",
+          "dynamic": false,
+          "bodyHash": "9dfa564464f358e5",
+          "asserts": 5,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > the same level in a new yearly edition is news",
+          "dynamic": false,
+          "bodyHash": "54fd7ed49d17cdae",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > items missing from one answer are kept, and are not news when they come back",
+          "dynamic": false,
+          "bodyHash": "fb1dc8fcc80fffff",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > a certification listed twice is announced once",
+          "dynamic": false,
+          "bodyHash": "cc72d4c618920033",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "diffProfile > does not change the previous entry",
+          "dynamic": false,
+          "bodyHash": "ece71c61c9800727",
+          "asserts": 1,
+          "markers": []
+        }
+      ],
+      "runtimeNames": [
+        "diffProfile > first check is silent and records everything",
+        "diffProfile > a new certification is news, with the person and the date earned",
+        "diffProfile > a late certification (earned before the last check) is still news",
+        "diffProfile > nothing new means no news",
+        "diffProfile > a status-only change (expired, maintenance due) is not news",
+        "diffProfile > a certification retaken with a new date is news",
+        "diffProfile > a new Agentblazer level is news, with its edition and level",
+        "diffProfile > the same level in a new yearly edition is news",
+        "diffProfile > items missing from one answer are kept, and are not news when they come back",
+        "diffProfile > a certification listed twice is announced once",
+        "diffProfile > does not change the previous entry"
+      ]
+    },
     "test/guard.test.js": {
       "imports": [
         "../scripts/test-guard.mjs:buildSnapshot",
@@ -357,6 +624,176 @@
         "saving a new baseline > refused while any test fails",
         "saving a new baseline > refused outside an interactive terminal",
         "saving a new baseline > lists what is accepted and needs confirmation"
+      ]
+    },
+    "test/trailhead.test.js": {
+      "imports": [
+        "../src/trailhead.js:TIMEOUT_MS",
+        "../src/trailhead.js:UPSTREAM",
+        "../src/trailhead.js:isHandle",
+        "../src/trailhead.js:readProfile",
+        "node:assert/strict:default",
+        "node:test:afterEach",
+        "node:test:describe",
+        "node:test:mock",
+        "node:test:test"
+      ],
+      "preambleHash": "075f33c0498525fa",
+      "tests": [
+        {
+          "name": "readProfile > sends one POST with the handle as a variable",
+          "dynamic": false,
+          "bodyHash": "c93572483b4a0b3d",
+          "asserts": 6,
+          "markers": []
+        },
+        {
+          "name": "readProfile > returns the name, certifications and completed Agentblazer levels",
+          "dynamic": false,
+          "bodyHash": "917017e37b83d075",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "readProfile > uses the handle when the profile has no name",
+          "dynamic": false,
+          "bodyHash": "fdf7d7684131be32",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "readProfile > an unknown handle is a failure marked notFound",
+          "dynamic": false,
+          "bodyHash": "ee3d7cad5491d5e9",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "readProfile > a GraphQL error is a failure, even with partial data",
+          "dynamic": false,
+          "bodyHash": "609ed377a0728627",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "readProfile > a private profile is a failure",
+          "dynamic": false,
+          "bodyHash": "d3e20b06668b1427",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "readProfile > a missing certification or Agentblazer list is a failure, not \"nothing earned\"",
+          "dynamic": false,
+          "bodyHash": "c317e7a653a78628",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "readProfile > a non-200 answer is a failure",
+          "dynamic": false,
+          "bodyHash": "28bb6dd795f66003",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "readProfile > a body that is not JSON is a failure",
+          "dynamic": false,
+          "bodyHash": "9f7c7cd602c20bdd",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "readProfile > a network error is a failure",
+          "dynamic": false,
+          "bodyHash": "c04d8a5065c7988d",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "readProfile > gives up after the timeout and reports a failure",
+          "dynamic": false,
+          "bodyHash": "f9aeb7b451ca11a1",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "isHandle > accepts ordinary handles",
+          "dynamic": false,
+          "bodyHash": "748178cf599b09b1",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "isHandle > refuses empty, dotted-edge, spaced, too long and non-string handles",
+          "dynamic": false,
+          "bodyHash": "3c3b9a53d67426f1",
+          "asserts": 1,
+          "markers": []
+        }
+      ],
+      "runtimeNames": [
+        "readProfile > sends one POST with the handle as a variable",
+        "readProfile > returns the name, certifications and completed Agentblazer levels",
+        "readProfile > uses the handle when the profile has no name",
+        "readProfile > an unknown handle is a failure marked notFound",
+        "readProfile > a GraphQL error is a failure, even with partial data",
+        "readProfile > a private profile is a failure",
+        "readProfile > a missing certification or Agentblazer list is a failure, not \"nothing earned\"",
+        "readProfile > a non-200 answer is a failure",
+        "readProfile > a body that is not JSON is a failure",
+        "readProfile > a network error is a failure",
+        "readProfile > gives up after the timeout and reports a failure",
+        "isHandle > accepts ordinary handles",
+        "isHandle > refuses empty, dotted-edge, spaced, too long and non-string handles"
+      ]
+    },
+    "test/worker.test.js": {
+      "imports": [
+        "../src/index.js:STATE_KEY",
+        "../src/index.js:TEAM_KEY",
+        "../src/index.js:checkRun",
+        "../src/index.js:default",
+        "node:assert/strict:default",
+        "node:test:describe",
+        "node:test:test"
+      ],
+      "preambleHash": "306bd29c82392756",
+      "tests": [
+        {
+          "name": "checkRun > reads the team, saves the state in one write, and finds news on a later run",
+          "dynamic": false,
+          "bodyHash": "e020dfce9deeb937",
+          "asserts": 3,
+          "markers": []
+        },
+        {
+          "name": "checkRun > no team saved yet means nothing is checked",
+          "dynamic": false,
+          "bodyHash": "23034fba3808705d",
+          "asserts": 1,
+          "markers": []
+        },
+        {
+          "name": "worker > scheduled() hands the run to waitUntil",
+          "dynamic": false,
+          "bodyHash": "4dae08d393a6690b",
+          "asserts": 2,
+          "markers": []
+        },
+        {
+          "name": "worker > fetch answers 404 for now",
+          "dynamic": false,
+          "bodyHash": "098e9fbc8dc2abbc",
+          "asserts": 1,
+          "markers": []
+        }
+      ],
+      "runtimeNames": [
+        "checkRun > reads the team, saves the state in one write, and finds news on a later run",
+        "checkRun > no team saved yet means nothing is checked",
+        "worker > scheduled() hands the run to waitUntil",
+        "worker > fetch answers 404 for now"
       ]
     }
   },
