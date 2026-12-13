@@ -1,0 +1,23 @@
+# Dependencies and Wrangler's local state
+node_modules/
+.wrangler/
+.dev.vars
+
+# Secrets and local environment
+.env
+.env.*
+
+# Salesforce CLI state (org metadata, never public)
+.sf/
+.sfdx/
+
+# Private working spec (holds personal details)
+HANDOFF.md
+
+# Personal settings and caches
+.claude/settings.local.json
+.vscode/
+
+# OS clutter
+.DS_Store
+Thumbs.db

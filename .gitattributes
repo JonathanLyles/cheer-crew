@@ -1,0 +1,6 @@
+# Same line endings on Windows and in CI, so the test guard hashes match
+* text=auto eol=lf
+*.gif binary
+*.png binary
+*.webp binary
+*.xlsx binary
