@@ -5,11 +5,12 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.10"
   },
   "scripts": {
-    "test": "node --test test/guard.test.js test/trailhead.test.js test/diff.test.js test/check.test.js test/worker.test.js",
+    "test": "node --test test/guard.test.js test/trailhead.test.js test/diff.test.js test/check.test.js test/worker.test.js test/messages.test.js test/animations.test.js test/cards.test.js",
     "test:guard": "node scripts/test-guard.mjs --check",
-    "test:baseline": "node scripts/test-guard.mjs --snapshot"
+    "test:baseline": "node scripts/test-guard.mjs --snapshot",
+    "send:test-card": "node scripts/send-test-card.mjs"
   }
 }
